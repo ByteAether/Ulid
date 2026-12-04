@@ -1,9 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net10.0;net9.0;net8.0;net7.0;net6.0</TargetFrameworks>
+    <TargetFrameworks>net11.0;net10.0;net9.0;net8.0;net7.0;net6.0</TargetFrameworks>
+    <!-- Matrix builds use one EF Core TFM to keep the implementation and test package versions aligned. -->
+    <TargetFrameworks Condition="'$(_IsPacking)' != 'true' And $([System.String]::Copy(';$(TargetFrameworks);').Contains(';$(ImplTargetFramework);'))">$(ImplTargetFramework)</TargetFrameworks>
     <OutputType>library</OutputType>
-    <IsAotCompatible>true</IsAotCompatible>
+    <IsAotCompatible Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">true</IsAotCompatible>
     <NoWarn>NU1903</NoWarn>
 
     <IsPackable>true</IsPackable>

@@ -1,6 +1,39 @@
 <Project>
+  <PropertyGroup Condition="'$(TargetFrameworks)' != '' and '$(TargetFramework)' != ''">
+    <TargetFrameworks>$(TargetFramework)</TargetFrameworks>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(SupportedImplFrameworks)' != ''">
+    <IsTestProject Condition="$(SupportedImplFrameworks.Contains('$(ImplTargetFramework)'))">true</IsTestProject>
+  </PropertyGroup>
+
   <PropertyGroup Condition="'$(IsTestProject)' == 'true' And '$(ImplTargetFramework)' != ''">
-    <!-- 1. Stop .NET SDK from automatically adding default net10.0 symbols -->
+    <TestingPlatformCommandLineArguments>$(TestingPlatformCommandLineArguments) --report-trx --report-trx-filename $(MSBuildProjectName)-$(ImplTargetFramework).trx</TestingPlatformCommandLineArguments>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsTestProject)' == 'true' and '$(_IsPacking)' == 'true'">
+    <ProjectReference Remove="@(ProjectReference)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(SupportedImplFrameworks)' != '' And !$([System.String]::Copy('$(SupportedImplFrameworks)').Contains('$(ImplTargetFramework)'))">
+    <ProjectReference Remove="@(ProjectReference)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(IsTestProject)' == 'true'">
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+
+    <PackageReference Include="xunit.v3" />
+
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(IsTestProject)' == 'true' And '$(ImplTargetFramework)' != ''">
+    <!-- 1. Stop .NET SDK from automatically adding default framework symbols -->
     <DisableImplicitFrameworkDefines>true</DisableImplicitFrameworkDefines>
 
     <!-- 2. NETCOREAPP (defined only for non-netstandard / non-net4x) -->
@@ -18,5 +51,6 @@
     <DefineConstants Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(ImplTargetFramework)', 'net8.0'))">$(DefineConstants);NET8_0;NET8_0_OR_GREATER</DefineConstants>
     <DefineConstants Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(ImplTargetFramework)', 'net9.0'))">$(DefineConstants);NET9_0;NET9_0_OR_GREATER</DefineConstants>
     <DefineConstants Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(ImplTargetFramework)', 'net10.0'))">$(DefineConstants);NET10_0;NET10_0_OR_GREATER</DefineConstants>
+    <DefineConstants Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(ImplTargetFramework)', 'net11.0'))">$(DefineConstants);NET11_0;NET11_0_OR_GREATER</DefineConstants>
   </PropertyGroup>
 </Project>

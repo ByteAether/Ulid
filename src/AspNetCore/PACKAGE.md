@@ -2,6 +2,7 @@
 *from ByteAether*
 
 [![License](https://img.shields.io/github/license/ByteAether/Ulid?logo=github&label=License)](https://github.com/ByteAether/Ulid/blob/main/LICENSE)
+![.NET 11.0](https://img.shields.io/badge/.NET-11.0-brightgreen)
 ![.NET 10.0](https://img.shields.io/badge/.NET-10.0-brightgreen)
 ![.NET 9.0](https://img.shields.io/badge/.NET-9.0-brightgreen)
 ![.NET 8.0](https://img.shields.io/badge/.NET-8.0-brightgreen)
@@ -91,8 +92,9 @@ For built-in OpenAPI, use the matching ASP.NET Core version:
 
 - .NET 9: `Microsoft.AspNetCore.OpenApi` 9.0.0 or newer
 - .NET 10: `Microsoft.AspNetCore.OpenApi` 10.0.0 or newer
+- .NET 11: `Microsoft.AspNetCore.OpenApi` 11.0.0 or newer
 
-### Swashbuckle (.NET 6–10)
+### Swashbuckle (.NET 6–11)
 
 ```sh
 dotnet add package Swashbuckle.AspNetCore
@@ -107,6 +109,7 @@ For Swashbuckle, use a version compatible with your target framework:
 
 - .NET 6–9: 6.0.0 or newer
 - .NET 10: 10.0.0 or newer
+- .NET 11: 11.0.0 or newer
 
 ## 📜 License
 

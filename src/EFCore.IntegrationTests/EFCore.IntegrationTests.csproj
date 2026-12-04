@@ -1,21 +1,27 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <SupportedImplFrameworks>net10.0;net9.0;net8.0;net7.0;net6.0</SupportedImplFrameworks>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplTargetFramework Condition="'$(ImplTargetFramework)' == ''">net11.0</ImplTargetFramework>
+    <SupportedImplFrameworks>net11.0;net10.0;net9.0;net8.0;net7.0;net6.0</SupportedImplFrameworks>
 
-    <IsTestProject Condition="$(SupportedImplFrameworks.Contains('$(ImplTargetFramework)'))">true</IsTestProject>
     <NoWarn>NU1903</NoWarn>
-
     <RootNamespace>ByteAether.Ulid.EntityFrameworkCore.IntegrationTests</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" VersionOverride="6.0.36" Condition="'$(TargetFramework)' == 'net6.0'" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" VersionOverride="7.0.20" Condition="'$(TargetFramework)' == 'net7.0'" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" VersionOverride="8.0.28" Condition="'$(TargetFramework)' == 'net8.0'" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" VersionOverride="9.0.17" Condition="'$(TargetFramework)' == 'net9.0'" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" VersionOverride="10.0.9" Condition="'$(TargetFramework)' == 'net10.0'" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" VersionOverride="6.0.36" Condition="'$(ImplTargetFramework)' == 'net6.0'" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" VersionOverride="7.0.20" Condition="'$(ImplTargetFramework)' == 'net7.0'" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" VersionOverride="8.0.28" Condition="'$(ImplTargetFramework)' == 'net8.0'" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" VersionOverride="9.0.17" Condition="'$(ImplTargetFramework)' == 'net9.0'" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" VersionOverride="10.0.9" Condition="'$(ImplTargetFramework)' == 'net10.0'" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" VersionOverride="11.0.0" Condition="'$(ImplTargetFramework)' == 'net11.0'" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" VersionOverride="6.0.36" Condition="'$(ImplTargetFramework)' == 'net6.0'" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" VersionOverride="7.0.20" Condition="'$(ImplTargetFramework)' == 'net7.0'" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" VersionOverride="8.0.28" Condition="'$(ImplTargetFramework)' == 'net8.0'" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" VersionOverride="9.0.17" Condition="'$(ImplTargetFramework)' == 'net9.0'" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" VersionOverride="10.0.9" Condition="'$(ImplTargetFramework)' == 'net10.0'" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" VersionOverride="11.0.0" Condition="'$(ImplTargetFramework)' == 'net11.0'" />
   </ItemGroup>
 
   <ItemGroup>

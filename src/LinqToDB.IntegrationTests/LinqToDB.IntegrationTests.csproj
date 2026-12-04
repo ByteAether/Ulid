@@ -1,10 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplTargetFramework Condition="'$(ImplTargetFramework)' == ''">net10.0</ImplTargetFramework>
     <SupportedImplFrameworks>net10.0;net8.0;netstandard2.0</SupportedImplFrameworks>
-
-    <IsTestProject Condition="$(SupportedImplFrameworks.Contains('$(ImplTargetFramework)'))">true</IsTestProject>
     <NoWarn>NU1903</NoWarn>
 
     <RootNamespace>ByteAether.Ulid.LinqToDB.IntegrationTests</RootNamespace>
