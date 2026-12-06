@@ -2,18 +2,20 @@
 *from ByteAether*
 
 [![License](https://img.shields.io/github/license/ByteAether/Ulid?logo=github&label=License)](https://github.com/ByteAether/Ulid/blob/main/LICENSE)
-![.NET 11.0](https://img.shields.io/badge/.NET-11.0-brightgreen)
-![.NET 10.0](https://img.shields.io/badge/.NET-10.0-brightgreen)
-![.NET 9.0](https://img.shields.io/badge/.NET-9.0-brightgreen)
-![.NET 8.0](https://img.shields.io/badge/.NET-8.0-brightgreen)
-![.NET 7.0](https://img.shields.io/badge/.NET-7.0-brightgreen)
-![.NET 6.0](https://img.shields.io/badge/.NET-6.0-brightgreen)
 [![NuGet Version](https://img.shields.io/nuget/v/ByteAether.Ulid.AspNetCore?logo=nuget&label=Version)](https://www.nuget.org/packages/ByteAether.Ulid.AspNetCore/)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/ByteAether.Ulid.AspNetCore?logo=nuget&label=Downloads)](https://www.nuget.org/packages/ByteAether.Ulid.AspNetCore/)
 
 Adds a `:ulid` route constraint, typed link generation, and OpenAPI schema support for `Ulid` in ASP.NET Core.
 
 ## ✨ Features
+
+![.NET AOT Ready](https://img.shields.io/badge/.NET-AOT_Ready-blue)
+![.NET 11.0](https://img.shields.io/badge/.NET-11.0-brightgreen)
+![.NET 10.0](https://img.shields.io/badge/.NET-10.0-brightgreen)
+![.NET 9.0](https://img.shields.io/badge/.NET-9.0-brightgreen)
+![.NET 8.0](https://img.shields.io/badge/.NET-8.0-brightgreen)
+![.NET 7.0](https://img.shields.io/badge/.NET-7.0-brightgreen)
+![.NET 6.0](https://img.shields.io/badge/.NET-6.0-brightgreen)
 
 - **`:ulid` route constraint** accepts only valid ULID values.
 - **JSON serialization** writes `Ulid` and `Ulid?` as canonical 26-character strings without extra configuration in reflection-enabled applications.
