@@ -32,7 +32,7 @@ Matrix-aware test projects declare their IDE default and applicable values in `I
 
 | Test project | IDE/default `ImplTargetFramework` | `SupportedImplFrameworks` |
 | --- | --- | --- |
-| `Ulid.Tests` | `net10.0` | `net10.0;net9.0;net8.0;net7.0;net6.0;net5.0;netstandard2.1;netstandard2.0` |
+| `Ulid.Tests` | `net10.0` | `net10.0;net8.0;net7.0;net6.0;net5.0;netstandard2.1;netstandard2.0` |
 | `AspNetCore.IntegrationTests` | `net11.0` | `net11.0;net10.0;net9.0;net8.0;net7.0;net6.0` |
 | `AspNetCore.IntegrationTests.OpenApi` | `net11.0` | `net11.0;net10.0;net9.0;net8.0;net7.0;net6.0` |
 | `EFCore.IntegrationTests` | `net11.0` | `net11.0;net10.0;net9.0;net8.0;net7.0;net6.0` |

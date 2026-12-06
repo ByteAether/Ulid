@@ -14,7 +14,6 @@ Each runtime below is a separate build target, and each binary contains optimiza
 
 ![.NET AOT Ready](https://img.shields.io/badge/.NET-AOT_Ready-blue)
 ![.NET 10.0](https://img.shields.io/badge/.NET-10.0-brightgreen)
-![.NET 9.0](https://img.shields.io/badge/.NET-9.0-brightgreen)
 ![.NET 8.0](https://img.shields.io/badge/.NET-8.0-brightgreen)
 ![.NET 7.0](https://img.shields.io/badge/.NET-7.0-brightgreen)
 ![.NET 6.0](https://img.shields.io/badge/.NET-6.0-brightgreen)
@@ -32,7 +31,7 @@ Each runtime below is a separate build target, and each binary contains optimiza
 
 ## 📦 Packages
 
-- [`ByteAether.Ulid`](https://www.nuget.org/packages/ByteAether.Ulid/) is the `Ulid` type with generation, parsing, conversion, and JSON serialization. Targets .NET 10.0 to .NET Standard 2.0.
+- [`ByteAether.Ulid`](https://www.nuget.org/packages/ByteAether.Ulid/) is the `Ulid` type with generation, parsing, conversion, and JSON serialization. Targets .NET 10.0, 8.0, 7.0, 6.0, 5.0, .NET Standard 2.1, and .NET Standard 2.0.
 - [`ByteAether.Ulid.EntityFrameworkCore`](https://www.nuget.org/packages/ByteAether.Ulid.EntityFrameworkCore/) maps ULIDs in Entity Framework Core. Requires EF Core 6.0.0+.
 - [`ByteAether.Ulid.linq2db`](https://www.nuget.org/packages/ByteAether.Ulid.linq2db/) maps ULIDs in LinqToDB. Requires LinqToDB 6.0.0+.
 - [`ByteAether.Ulid.Dapper`](https://www.nuget.org/packages/ByteAether.Ulid.Dapper/) maps ULIDs in Dapper. Requires Dapper 2.0.4+.
