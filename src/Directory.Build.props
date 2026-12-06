@@ -25,10 +25,6 @@
 
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
 
-    <!-- Default to net10.0 if not specified via CLI -->
-    <ImplTargetFramework Condition="'$(ImplTargetFramework)' == ''">net10.0</ImplTargetFramework>
-
-    <TestingPlatformCommandLineArguments>$(TestingPlatformCommandLineArguments) --report-trx --report-trx-filename $(MSBuildProjectName)-$(ImplTargetFramework).trx</TestingPlatformCommandLineArguments>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'CI-Release'">
@@ -50,18 +46,5 @@
 
   <ItemGroup>
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)..\LICENSE" />
-  </ItemGroup>
-
-  <ItemGroup Condition="$(IsTestProject) == 'true'">
-    <PackageReference Include="Microsoft.NET.Test.Sdk" />
-    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
-    <PackageReference Include="xunit.runner.visualstudio">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-
-    <PackageReference Include="xunit.v3" />
-
-    <Using Include="Xunit"/>
   </ItemGroup>
 </Project>

@@ -29,7 +29,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.x
+          dotnet-version: 11.x
 
       - name: Restore dependencies
         run: dotnet restore src/ByteAether.Ulid.slnx -p:Configuration=CI-Debug
@@ -70,6 +70,7 @@ jobs:
       fail-fast: false
       matrix:
         framework:
+          - net11.0
           - net10.0
           - net9.0
           - net8.0
@@ -86,11 +87,11 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.x
+          dotnet-version: 11.x
 
       - name: Run tests
         working-directory: src
-        run: dotnet test ByteAether.Ulid.slnx --configuration CI-Debug -p:ImplTargetFramework=${{ matrix.framework }} --results-directory ../TestResults
+        run: dotnet test --solution ByteAether.Ulid.slnx --configuration CI-Debug -p:ImplTargetFramework=${{ matrix.framework }} --results-directory ../TestResults
 
       - name: Upload test results
         if: always()
@@ -118,11 +119,11 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.x
+          dotnet-version: 11.x
 
       - name: Run core tests
         working-directory: src
-        run: dotnet test Ulid.Tests/Tests.csproj --configuration CI-Release -p:ImplTargetFramework=${{ matrix.framework }} --results-directory ../TestResults
+        run: dotnet test --project Ulid.Tests/Tests.csproj --configuration CI-Release -p:ImplTargetFramework=${{ matrix.framework }} --results-directory ../TestResults
 
       - name: Upload test results
         if: always()
