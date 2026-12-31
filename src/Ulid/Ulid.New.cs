@@ -224,7 +224,7 @@ public readonly partial struct Ulid
 				{
 					// We can use the random bytes of incomplete ULID for the random increment span
 					var tempSpan = CreateSpan(ref ulidBytesRandomRef, sizeof(uint));
-					options.IncrementRandomSource.GetBytes(tempSpan[..(int)monotonicity]);
+					options.IncrementRandomSource.GetBytes(tempSpan.Slice(0, (int)monotonicity));
 					// The tempSpan may contain garbage, so mask that out
 					var increment = BinaryPrimitives.ReadUInt32LittleEndian(tempSpan) & options.IncrementMask;
 

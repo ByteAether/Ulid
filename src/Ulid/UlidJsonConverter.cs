@@ -77,7 +77,7 @@ public class UlidJsonConverter : JsonConverter<Ulid>
 #if NET7_0_OR_GREATER
 		Span<char> chars = stackalloc char[_maxEscapedLength];
 		var charsWritten = reader.CopyString(chars);
-		return Ulid.TryParse(chars[..charsWritten], null, out ulid);
+		return Ulid.TryParse(chars.Slice(0, charsWritten), null, out ulid);
 #else
 		return Ulid.TryParse(reader.GetString(), null, out ulid);
 #endif

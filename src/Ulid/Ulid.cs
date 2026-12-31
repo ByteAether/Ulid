@@ -63,7 +63,7 @@ public readonly partial struct Ulid
 	public ReadOnlySpan<byte> Random
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		get => AsByteSpan()[_ulidSizeTime..];
+		get => AsByteSpan().Slice(_ulidSizeTime);
 	}
 
 	/// <summary>
@@ -80,7 +80,7 @@ public readonly partial struct Ulid
 	public ReadOnlySpan<byte> TimeBytes
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		get => AsByteSpan()[.._ulidSizeTime];
+		get => AsByteSpan().Slice(0, _ulidSizeTime);
 	}
 
 	/// <summary>
